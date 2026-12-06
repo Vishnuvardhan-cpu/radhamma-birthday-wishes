@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff1e8" />
+  <meta name="description" content="A little birthday surprise made with love for Radhamma." />
+  <title>Happy Birthday, Radhamma ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-glow glow-one" aria-hidden="true"></div>
+  <div class="page-glow glow-two" aria-hidden="true"></div>
+  <div class="petal petal-one" aria-hidden="true">✿</div>
+  <div class="petal petal-two" aria-hidden="true">✿</div>
+  <div class="petal petal-three" aria-hidden="true">✧</div>
+
+  <main class="page-shell">
+    <header class="site-header">
+      <div class="mini-mark" aria-hidden="true">♥</div>
+      <div>
+        <p class="eyebrow">A LITTLE SURPRISE, MADE WITH LOVE</p>
+        <h1>Happy Birthday, <span>Radhamma</span></h1>
+      </div>
+      <div class="header-sparkle" aria-hidden="true">✦</div>
+    </header>
+
+    <section class="story-card" aria-label="Birthday wishes">
+      <div class="story-topline">
+        <span class="story-label"><span class="live-dot"></span> FOUR MESSAGES FROM MY HEART</span>
+        <span class="step-count" id="stepCount">01 <i>/</i> 04</span>
+      </div>
+
+      <div class="progress-track" aria-label="Story progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="story-content" id="storyContent" aria-live="polite">
+        <div class="photo-frame" id="photoFrame">
+          <img id="storyImage" src="images/scene-1.jpg" alt="Birthday illustration for Radhamma" />
+          <div class="photo-fallback" id="photoFallback">
+            <span class="fallback-sun">☀</span>
+            <span class="fallback-flower">✿</span>
+            <span class="fallback-heart">♡</span>
+            <span class="fallback-caption">Your Ghibli-inspired photo goes here</span>
+          </div>
+          <span class="photo-sticker" aria-hidden="true">made with ♥</span>
+        </div>
+
+        <div class="message-area">
+          <p class="message-kicker" id="messageKicker">Your love feels like home</p>
+          <div class="quote-mark" aria-hidden="true">“</div>
+          <h2 id="messageText">You always look after me with so much love. You think about my happiness and make sure I am doing well. Your care makes me feel safe, just like a mother's love.</h2>
+          <div class="message-underline" aria-hidden="true"><span></span> ♥ <span></span></div>
+          <p class="message-note" id="messageNote">I may not tell you every day, but your care means more to me than words can say.</p>
+        </div>
+      </div>
+
+      <div class="story-controls">
+        <button class="back-button" id="backButton" type="button" disabled>
+          <span aria-hidden="true">←</span> Back
+        </button>
+        <div class="dots" id="storyDots" aria-label="Story pages">
+          <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <button class="next-button" id="nextButton" type="button">
+          <span id="nextText">A little more love</span><span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <p class="tap-hint" id="tapHint">Tap next to see what else I want to tell you ✨</p>
+    </section>
+
+    <footer class="page-footer">
+      <span>Created with love, just for you</span>
+      <span class="footer-heart">♥</span>
+      <span>Keep smiling, Radhamma</span>
+    </footer>
+  </main>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
