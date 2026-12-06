@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#fff1e8" />
+  <meta name="theme-color" content="#070a18" />
   <meta name="description" content="A little birthday surprise made with love for Radhamma." />
   <title>Happy Birthday, Radhamma ❤️</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=midnight-1" />
 </head>
 <body>
   <div class="page-glow glow-one" aria-hidden="true"></div>
@@ -17,6 +17,23 @@
   <div class="petal petal-one" aria-hidden="true">✿</div>
   <div class="petal petal-two" aria-hidden="true">✿</div>
   <div class="petal petal-three" aria-hidden="true">✧</div>
+
+  <audio id="birthdayMusic" src="music/birthday-song.mp3" preload="none" loop></audio>
+  <button
+    class="music-toggle"
+    id="musicToggle"
+    type="button"
+    aria-label="Play birthday background music"
+    aria-pressed="false"
+    title="Play birthday background music"
+  >
+    <span class="music-icon" id="musicIcon" aria-hidden="true">♫</span>
+    <span class="music-copy">
+      <strong id="musicTitle">Play birthday music</strong>
+      <small id="musicStatus">Tap to play</small>
+    </span>
+    <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
 
   <main class="page-shell">
     <header class="site-header">
