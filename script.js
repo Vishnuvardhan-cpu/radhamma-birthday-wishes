@@ -42,6 +42,52 @@ const nextText = document.getElementById("nextText");
 const storyDots = document.getElementById("storyDots");
 const tapHint = document.getElementById("tapHint");
 const confettiLayer = document.getElementById("confettiLayer");
+const birthdayMusic = document.getElementById("birthdayMusic");
+const musicToggle = document.getElementById("musicToggle");
+const musicTitle = document.getElementById("musicTitle");
+const musicStatus = document.getElementById("musicStatus");
+const musicIcon = document.getElementById("musicIcon");
+
+// Background music starts only after the visitor taps the music button.
+// Browsers block sound autoplay until a user gesture is received.
+if (birthdayMusic) birthdayMusic.volume = 0.42;
+
+function setMusicButtonState(isPlaying, message = "") {
+  if (!musicToggle) return;
+  musicToggle.classList.toggle("is-playing", isPlaying);
+  musicToggle.classList.toggle("music-error", Boolean(message));
+  musicToggle.setAttribute("aria-pressed", String(isPlaying));
+  musicToggle.setAttribute(
+    "aria-label",
+    isPlaying ? "Pause birthday background music" : "Play birthday background music"
+  );
+  musicToggle.title = isPlaying ? "Pause birthday background music" : "Play birthday background music";
+  if (musicTitle) musicTitle.textContent = message ? "Add your birthday song" : (isPlaying ? "Pause music" : "Play birthday music");
+  if (musicStatus) musicStatus.textContent = message || (isPlaying ? "Now playing for you" : "Tap to play");
+  if (musicIcon) musicIcon.textContent = isPlaying ? "♪" : "♫";
+}
+
+if (musicToggle && birthdayMusic) {
+  musicToggle.addEventListener("click", async () => {
+    if (birthdayMusic.paused) {
+      try {
+        await birthdayMusic.play();
+        setMusicButtonState(true);
+      } catch (error) {
+        setMusicButtonState(false, "Put birthday-song.mp3 in /music");
+      }
+    } else {
+      birthdayMusic.pause();
+      setMusicButtonState(false);
+    }
+  });
+
+  birthdayMusic.addEventListener("play", () => setMusicButtonState(true));
+  birthdayMusic.addEventListener("pause", () => setMusicButtonState(false));
+  birthdayMusic.addEventListener("error", () => {
+    setMusicButtonState(false, "Put birthday-song.mp3 in /music");
+  });
+}
 
 let currentStep = 0;
 let isFinal = false;
