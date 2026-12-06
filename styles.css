@@ -1052,3 +1052,69 @@ body::after {
     transform: none !important;
   }
 }
+
+
+/* Floating birthday music control */
+.music-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(260px, calc(100vw - 24px));
+  padding: 9px 13px 9px 9px;
+  border: 1px solid rgba(182, 151, 255, .48);
+  border-radius: 999px;
+  color: #f9f4ff;
+  background: rgba(15, 19, 48, .92);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28), 0 0 22px rgba(145, 104, 255, .18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.music-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 143, 216, .9);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .32), 0 0 25px rgba(255, 112, 200, .22);
+}
+.music-toggle:focus-visible { outline: 3px solid #83e7ff; outline-offset: 4px; }
+.music-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(145deg, #a36aff, #e653a8);
+  box-shadow: 0 0 17px rgba(205, 104, 255, .45);
+  font-size: 20px;
+}
+.music-copy { display: grid; gap: 1px; min-width: 0; text-align: left; }
+.music-copy strong { overflow: hidden; color: #fff7ff; font-size: 11px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.music-copy small { color: #b9b4df; font-size: 9px; line-height: 1.2; }
+.music-bars { display: flex; align-items: center; gap: 2px; height: 20px; margin-left: 3px; }
+.music-bars i { display: block; width: 3px; height: 5px; border-radius: 5px; background: #8feaff; opacity: .65; }
+.music-toggle.is-playing { border-color: rgba(123, 232, 255, .75); box-shadow: 0 8px 28px rgba(0, 0, 0, .3), 0 0 25px rgba(94, 213, 255, .25); }
+.music-toggle.is-playing .music-icon { background: linear-gradient(145deg, #20bdd4, #8b62f3 65%, #eb62b6); animation: music-disc-turn 4s linear infinite; }
+.music-toggle.is-playing .music-bars i { opacity: 1; animation: music-equalizer .72s ease-in-out infinite alternate; }
+.music-toggle.is-playing .music-bars i:nth-child(2) { animation-delay: -.45s; }
+.music-toggle.is-playing .music-bars i:nth-child(3) { animation-delay: -.2s; }
+.music-toggle.is-playing .music-bars i:nth-child(4) { animation-delay: -.58s; }
+.music-toggle.music-error { border-color: rgba(255, 190, 130, .72); }
+.music-toggle.music-error .music-icon { background: linear-gradient(145deg, #b76a58, #8d5180); }
+@keyframes music-equalizer { from { height: 4px; } to { height: 18px; } }
+@keyframes music-disc-turn { to { transform: rotate(360deg); } }
+@media (max-width: 680px) {
+  .music-toggle { top: auto; right: 11px; bottom: 12px; padding: 7px 11px 7px 7px; gap: 8px; }
+  .music-icon { width: 31px; height: 31px; flex-basis: 31px; }
+  .music-copy strong { font-size: 10px; }
+  .music-copy small { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle.is-playing .music-icon,
+  .music-toggle.is-playing .music-bars i { animation: none !important; }
+}
